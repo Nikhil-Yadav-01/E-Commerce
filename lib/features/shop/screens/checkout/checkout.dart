@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/app_bar.dart';
+import 'package:e_commerce/common/widgets/app_bar/app_bar.dart';
 import 'package:e_commerce/utils/constants/images.dart';
 import 'package:e_commerce/utils/constants/sizes.dart';
 import 'package:flutter/material.dart';
