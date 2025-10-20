@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:e_commerce/common/widgets/product_card_vertical.dart';
+import 'package:e_commerce/common/widgets/cards/product_card_vertical.dart';
 import 'package:e_commerce/features/shop/screens/product_details/product_detail.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/animated_section.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';

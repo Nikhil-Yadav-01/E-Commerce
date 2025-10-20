@@ -1,6 +1,6 @@
-import 'package:e_commerce/common/widgets/grid_layout_widget.dart';
-import 'package:e_commerce/common/widgets/product_card_vertical.dart';
-import 'package:e_commerce/common/widgets/rounded_icon.dart';
+import 'package:e_commerce/common/widgets/layouts/grid_layout_widget.dart';
+import 'package:e_commerce/common/widgets/cards/product_card_vertical.dart';
+import 'package:e_commerce/common/widgets/icons/rounded_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 

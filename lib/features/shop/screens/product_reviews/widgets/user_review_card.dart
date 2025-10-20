@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/circular_container.dart';
+import 'package:e_commerce/common/widgets/misc/circular_container.dart';
 import 'package:e_commerce/features/shop/screens/product_reviews/widgets/rating_stars.dart';
 import 'package:e_commerce/utils/constants/colors.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';

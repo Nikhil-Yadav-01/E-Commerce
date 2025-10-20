@@ -1,9 +1,9 @@
-import 'package:e_commerce/common/widgets/grid_layout_widget.dart';
-import 'package:e_commerce/common/widgets/product_card_vertical.dart';
+import 'package:e_commerce/common/widgets/layouts/grid_layout_widget.dart';
+import 'package:e_commerce/common/widgets/cards/product_card_vertical.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/heading_section.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../../common/widgets/brand_showcase.dart';
+import '../../../../../common/widgets/brand/brand_showcase.dart';
 import '../../../../../utils/constants/images.dart';
 import '../../../../../utils/constants/sizes.dart';
 
