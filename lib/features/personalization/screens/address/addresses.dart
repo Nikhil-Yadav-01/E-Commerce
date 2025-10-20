@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../common/widgets/app_bar.dart';
-import '../../../../common/widgets/single_address.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../common/widgets/address/single_address.dart';
 import '../../../../utils/constants/sizes.dart';
-import '../widgets/add_new_address.dart';
+import 'add_new_address.dart';
 
 class UserAddressScreen extends StatelessWidget {
   const UserAddressScreen({super.key});

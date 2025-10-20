@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:e_commerce/utils/constants/colors.dart';
 import 'package:e_commerce/utils/constants/sizes.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
+import 'package:e_commerce/common/widgets/texts/text_field.dart';
+import 'package:e_commerce/utils/validators/validation.dart';
+import 'package:e_commerce/common/widgets/buttons/form_button.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AddNewAddressScreen extends StatefulWidget {
   const AddNewAddressScreen({super.key});
@@ -72,46 +76,57 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
             key: _formKey,
             child: Column(
               children: [
-                _buildTextField(
-                  label: "Full Name",
+                RTextField(
                   controller: _nameController,
-                  validator: (val) =>
-                  val == null || val.isEmpty ? "Enter full name" : null,
-                  textInputType: TextInputType.name,
+                  validator: (value) => RValidator.validateName(value),
+                  labelText: "Full Name",
+                  hintText: "Enter your full name",
+                  prefixIcon: Iconsax.user,
+                  keyboardType: TextInputType.name,
+                  
                 ),
                 const SizedBox(height: RSizes.spaceBtwItems),
-                _buildTextField(
-                  label: "Phone Number",
+                RTextField(
                   controller: _phoneController,
-                  validator: (val) =>
-                  val == null || val.isEmpty ? "Enter phone number" : null,
-                  textInputType: TextInputType.phone,
+                  validator: (value) => RValidator.validatePhoneNumber(value),
+                  labelText: "Phone Number",
+                  hintText: "Enter your phone number",
+                  prefixIcon: Iconsax.call,
+                  keyboardType: TextInputType.phone,
+                  
                 ),
                 const SizedBox(height: RSizes.spaceBtwItems),
-                _buildTextField(
-                  label: "Address Line",
+                RTextField(
                   controller: _addressController,
-                  validator: (val) =>
-                  val == null || val.isEmpty ? "Enter address" : null,
+                  validator: (value) => RValidator.validateAddress(value),
+                  labelText: "Address Line",
+                  hintText: "Enter your address",
+                  prefixIcon: Iconsax.location,
+                  maxLines: 2,
+                  
                 ),
                 const SizedBox(height: RSizes.spaceBtwItems),
                 Row(
                   children: [
                     Expanded(
-                      child: _buildTextField(
-                        label: "City",
+                      child: RTextField(
                         controller: _cityController,
-                        validator: (val) =>
-                        val == null || val.isEmpty ? "Enter city" : null,
+                        validator: (value) => RValidator.validateCity(value),
+                        labelText: "City",
+                        hintText: "Enter city",
+                        prefixIcon: Iconsax.building,
+                        
                       ),
                     ),
                     const SizedBox(width: RSizes.spaceBtwItems),
                     Expanded(
-                      child: _buildTextField(
-                        label: "State",
+                      child: RTextField(
                         controller: _stateController,
-                        validator: (val) =>
-                        val == null || val.isEmpty ? "Enter state" : null,
+                        validator: (value) => RValidator.validateRequired(value, 'State'),
+                        labelText: "State",
+                        hintText: "Enter state",
+                        prefixIcon: Iconsax.map,
+                        
                       ),
                     ),
                   ],
@@ -120,21 +135,25 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: _buildTextField(
-                        label: "Country",
+                      child: RTextField(
                         controller: _countryController,
-                        validator: (val) =>
-                        val == null || val.isEmpty ? "Enter country" : null,
+                        validator: (value) => RValidator.validateRequired(value, 'Country'),
+                        labelText: "Country",
+                        hintText: "Enter country",
+                        prefixIcon: Iconsax.global,
+                        
                       ),
                     ),
                     const SizedBox(width: RSizes.spaceBtwItems),
                     Expanded(
-                      child: _buildTextField(
-                        label: "ZIP / Postal Code",
+                      child: RTextField(
                         controller: _zipController,
-                        validator: (val) =>
-                        val == null || val.isEmpty ? "Enter ZIP" : null,
-                        textInputType: TextInputType.number,
+                        validator: (value) => RValidator.validateZipCode(value),
+                        labelText: "ZIP / Postal Code",
+                        hintText: "Enter ZIP code",
+                        prefixIcon: Iconsax.code,
+                        keyboardType: TextInputType.number,
+                        
                       ),
                     ),
                   ],
@@ -142,34 +161,12 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                 const SizedBox(height: RSizes.spaceBtwSections * 1.2),
 
                 /// Save Button
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    icon: _isSaving
-                        ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                        : Icon(
-                        Icons.save_rounded,
-                        color: isDark ? RColors.onPrimaryDark : RColors.onPrimaryLight
-                    ),
-                    label: Text(
-                        _isSaving ? "Saving..." : "Save Address",
-                      style: Theme.of(context).textTheme.titleMedium!.apply(
-                          color: isDark ? RColors.onPrimaryDark : RColors.onPrimaryLight
-                      )
-                    ),
-                    onPressed: _isSaving ? null : _saveAddress,
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: RSizes.buttonHeight / 3),
-                      backgroundColor: isDark
-                          ? RColors.primaryDark.withValues(alpha: 0.9)
-                          : RColors.primaryLight.withValues(alpha: 0.9),
-                    ),
-                  ),
+                RFormButton(
+                  text: _isSaving ? "Saving..." : "Save Address",
+                  onPressed: _saveAddress,
+                  isLoading: _isSaving,
+                  
+                  icon: Icons.save_rounded,
                 ),
               ],
             ),
@@ -179,28 +176,5 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
     );
   }
 
-  /// 🧩 Reusable Text Field Builder
-  Widget _buildTextField({
-    required String label,
-    required TextEditingController controller,
-    String? Function(String?)? validator,
-    TextInputType textInputType = TextInputType.text,
-  }) {
-    return TextFormField(
-      controller: controller,
-      validator: validator,
-      keyboardType: textInputType,
-      decoration: InputDecoration(
-        labelText: label,
-        filled: true,
-        fillColor: Theme.of(context)
-            .colorScheme
-            .surfaceContainerHighest
-            .withValues(alpha: 0.4),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(RSizes.md),
-        ),
-      ),
-    );
-  }
+
 }
