@@ -1,9 +1,10 @@
 import 'package:e_commerce/utils/constants/colors.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
-import '../../../../utils/constants/sizes.dart';
-import '../../../../utils/constants/texts.dart';
+import '../../../utils/constants/sizes.dart';
+import '../../../utils/constants/texts.dart';
 
 class SuccessScreen extends StatelessWidget {
   const SuccessScreen({
@@ -31,12 +32,14 @@ class SuccessScreen extends StatelessWidget {
             children: [
               const SizedBox(height: RSizes.spaceBtwSections * 2),
               // Image
-              Image(
-                image: AssetImage(image),
-                width: RHelperFunctions.screenWidth() * 0.4,
-                height: 200,
-                fit: BoxFit.contain,
-              ),
+              Lottie.asset(image, width: MediaQuery.of(context).size.width * 0.6),
+
+              // Image(
+              //   image: AssetImage(image),
+              //   width: RHelperFunctions.screenWidth() * 0.4,
+              //   height: 200,
+              //   fit: BoxFit.contain,
+              // ),
               const SizedBox(height: RSizes.spaceBtwSections),
 
               // Title & subtitle

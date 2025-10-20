@@ -1,8 +1,8 @@
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
-import '../../utils/constants/colors.dart';
-import '../../utils/constants/sizes.dart';
+import '../../../utils/constants/colors.dart';
+import '../../../utils/constants/sizes.dart';
 
 class ActionSwitchCard extends StatelessWidget {
   const ActionSwitchCard({super.key, required this.icon, required this.title, required this.subtitle, required this.value, required this.onChanged});

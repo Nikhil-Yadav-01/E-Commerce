@@ -2,8 +2,8 @@ import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
 import 'circular_container.dart';
-import 'curved_edges_widget.dart';
-import '../../utils/constants/colors.dart';
+import '../../../utils/constants/colors.dart';
+import '../custom_shapes/curved_edges_widget.dart';
 
 class RPrimaryContainer extends StatelessWidget {
   const RPrimaryContainer({

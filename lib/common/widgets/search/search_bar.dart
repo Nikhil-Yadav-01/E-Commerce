@@ -62,11 +62,7 @@ class _RSearchBarState extends State<RSearchBar> {
         vertical: isSmallScreen ? 10 : 12,
       ),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: isDark
-              ? [const Color(0xFF3A3A3A), const Color(0xFF2A2A2A)]
-              : [Colors.white, const Color(0xFFF0F0F0)],
-        ),
+        color: Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isDark

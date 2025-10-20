@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
-import 'product/product_image_section.dart';
-import 'product/product_details_section.dart';
+import '../product/product_image_section.dart';
+import '../product/product_details_section.dart';
 
 class ProductCardVertical extends StatefulWidget {
   const ProductCardVertical({super.key, this.onPressed});

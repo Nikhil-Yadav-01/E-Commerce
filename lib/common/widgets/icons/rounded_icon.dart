@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../utils/constants/colors.dart';
-import '../../utils/constants/sizes.dart';
-import '../../utils/helpers/helper_functions.dart';
+import '../../../utils/constants/colors.dart';
+import '../../../utils/constants/sizes.dart';
+import '../../../utils/helpers/helper_functions.dart';
 
 class RRoundedIcon extends StatelessWidget {
   const RRoundedIcon({
@@ -47,12 +47,10 @@ class RRoundedIcon extends StatelessWidget {
     // Slightly lifted look
     final List<BoxShadow> boxShadow = shadow
         ? [
-      BoxShadow(
-        color: RColors.shadowColor,
-        blurRadius: 6,
-        offset: const Offset(0, 3),
-      ),
-    ]
+            BoxShadow(
+              color: RColors.shadowColor, blurRadius: 6, offset: const Offset(0, 3)
+            ),
+          ]
         : [];
 
     return Material(

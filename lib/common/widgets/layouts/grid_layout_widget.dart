@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/constants/sizes.dart';
+import '../../../utils/constants/sizes.dart';
 
 class GridLayoutWidget extends StatelessWidget {
   const GridLayoutWidget({
