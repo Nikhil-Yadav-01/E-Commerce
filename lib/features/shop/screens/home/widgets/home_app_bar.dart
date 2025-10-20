@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../common/widgets/app_bar.dart';
-import '../../../../../common/widgets/cart_menu_icon.dart';
+import '../../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../../common/widgets/icons/cart_menu_icon.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/texts.dart';
 import '../../../../../utils/helpers/helper_functions.dart';
