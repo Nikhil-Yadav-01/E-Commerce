@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/rounded_icon.dart';
+import 'package:e_commerce/common/widgets/icons/rounded_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
