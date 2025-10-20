@@ -28,16 +28,16 @@ class SignInScreen extends StatelessWidget {
             children: [
               // Logo, Title & Sub-title
               AuthHeader(
-                isDark: isDark,
+              
                 title: RTexts.signInTitle,
                 subTitle: RTexts.signInSubTitle,
               ),
 
               // Form
-              SignInForm(isDark: isDark),
+              SignInForm(),
 
               // Or Sign In with
-              OrSign(isDark: isDark, title: RTexts.orSignInWith),
+              OrSign(title: RTexts.orSignInWith),
 
               const SizedBox(height: RSizes.spaceBtwSections),
 
@@ -45,11 +45,11 @@ class SignInScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SocialAuthButton(image: RImages.google, isDark: isDark),
+                  SocialAuthButton(image: RImages.google, ),
                   const SizedBox(width: RSizes.spaceBtwItems),
                   SocialAuthButton(
                     image: RImages.facebook,
-                    isDark: isDark,
+                
                   ),
                 ],
               ),
