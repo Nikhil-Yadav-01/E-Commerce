@@ -2,8 +2,8 @@ import 'package:carousel_slider/carousel_slider.dart' as carousel;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../common/widgets/circular_container.dart';
-import '../../../../../common/widgets/rounded_image.dart';
+import '../../../../../common/widgets/misc/circular_container.dart';
+import '../../../../../common/widgets/images/rounded_image.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/device/device_utility.dart';
