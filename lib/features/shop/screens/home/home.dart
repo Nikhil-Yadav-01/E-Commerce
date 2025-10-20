@@ -1,6 +1,6 @@
-import 'package:e_commerce/common/widgets/primary_container.dart';
-import 'package:e_commerce/common/widgets/product_card_vertical.dart';
-import 'package:e_commerce/common/widgets/search_bar.dart';
+import 'package:e_commerce/common/widgets/misc/primary_container.dart';
+import 'package:e_commerce/common/widgets/cards/product_card_vertical.dart';
+import 'package:e_commerce/common/widgets/search/search_bar.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/animated_section.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/carousel_widget.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/categories.dart';

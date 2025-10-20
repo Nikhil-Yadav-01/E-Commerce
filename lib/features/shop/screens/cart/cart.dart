@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../../utils/constants/colors.dart';
-import '../../../../../common/widgets/app_bar.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../common/widgets/buttons/form_button.dart';
+import '../../../../utils/helpers/helper_functions.dart';
 import '../checkout/checkout.dart';
 
 class CartScreen extends StatefulWidget {
@@ -105,8 +107,6 @@ class _CartScreenState extends State<CartScreen> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isSmallScreen = screenWidth < 400;
     
     return Scaffold(
       backgroundColor: isDark ? const Color(0xFF121212) : const Color(0xFFF8F9FA),
@@ -148,58 +148,6 @@ class _CartScreenState extends State<CartScreen> with TickerProviderStateMixin {
     );
   }
 
-  Widget _buildCartHeader() {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isSmallScreen = screenWidth < 400;
-    
-    return Container(
-      margin: EdgeInsets.fromLTRB(isSmallScreen ? 12 : 16, 8, isSmallScreen ? 12 : 16, 8),
-      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 12 : 16, vertical: isSmallScreen ? 8 : 12),
-      decoration: BoxDecoration(
-        gradient: RColors.checkoutOrderGradient,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: RColors.checkoutOrderColor.withValues(alpha: 0.2),
-          width: 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Iconsax.shopping_cart,
-            color: RColors.checkoutOrderColor,
-            size: isSmallScreen ? 18 : 20,
-          ),
-          SizedBox(width: isSmallScreen ? 8 : 12),
-          Expanded(
-            child: Text(
-              '${cartItems.length} items',
-              style: TextStyle(
-                fontSize: isSmallScreen ? 12 : 14,
-                fontWeight: FontWeight.w600,
-                color: RColors.checkoutOrderColor,
-              ),
-            ),
-          ),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 8 : 10, vertical: 4),
-            decoration: BoxDecoration(
-              gradient: RColors.checkoutButtonGradient,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              '\$${totalAmount.toStringAsFixed(0)}',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: isSmallScreen ? 12 : 14,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class CartItemsList extends StatelessWidget {
@@ -214,7 +162,7 @@ class CartItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final screenWidth = RHelperFunctions.screenWidth();
     final isSmallScreen = screenWidth < 400;
     
     return ListView.builder(
@@ -241,82 +189,41 @@ class CheckoutSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isSmallScreen = screenWidth < 400;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 12 : 16, vertical: 8),
-      color: Colors.transparent,
+      padding: const EdgeInsets.all(16),
       child: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: isSmallScreen ? 44 : 48,
-          decoration: BoxDecoration(
-            gradient: RColors.checkoutButtonGradient,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: RColors.checkoutOrderColor.withValues(alpha: 0.3),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: ElevatedButton(
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const CheckoutScreen()),
-            ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.transparent,
-              shadowColor: Colors.transparent,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(
-                  Iconsax.shopping_cart,
-                  color: Colors.white,
-                  size: isSmallScreen ? 20 : 24,
-                ),
-                SizedBox(width: isSmallScreen ? 8 : 12),
                 Text(
-                  'Checkout ',
-                  style: Theme.of(context).textTheme.titleLarge!.apply(
-                    color: Colors.white,
-                    fontWeightDelta: 2,
+                  'Total ($itemsCount items)',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: isDark ? Colors.white70 : Colors.black54,
                   ),
                 ),
-                SizedBox(width: isSmallScreen ? 12 : 20),
                 Text(
-                  '$itemsCount items',
-                  style: Theme.of(context).textTheme.labelLarge!.apply(
-                  color: Colors.white,
-                  fontWeightDelta: 2,
-                ),
-                ),
-                SizedBox(width: isSmallScreen ? 12 : 20),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 8 : 12, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '\$${totalAmount.toStringAsFixed(1)}',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: isSmallScreen ? 14 : 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  '\$${totalAmount.toStringAsFixed(2)}',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: isDark ? Colors.white : Colors.black,
                   ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 16),
+            RFormButton(
+              text: 'Checkout',
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CheckoutScreen()),
+              ),
+              icon: Iconsax.shopping_cart,
+            ),
+          ],
         ),
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../product_card_components/product_title_text.dart';
-import '../product_card_components/brand_row.dart';
-import '../product_card_components/add_to_cart_button.dart';
+import '../misc/product_title_text.dart';
+import '../misc/brand_row.dart';
+import '../misc/add_to_cart_button.dart';
 
 class ProductDetailsSection extends StatelessWidget {
   const ProductDetailsSection({super.key, required this.isDark});

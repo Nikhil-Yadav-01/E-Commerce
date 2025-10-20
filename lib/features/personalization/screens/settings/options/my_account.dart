@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/action_card.dart';
+import 'package:e_commerce/common/widgets/cards/action_card.dart';
 import 'package:e_commerce/features/personalization/screens/address/addresses.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';

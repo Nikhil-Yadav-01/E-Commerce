@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/horizontal_divider.dart';
+import 'package:e_commerce/common/widgets/misc/horizontal_divider.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/heading_section.dart';
 import 'package:e_commerce/features/shop/screens/product_reviews/product_reviews.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +63,7 @@ class _ProductDetailState extends State<ProductDetail> {
                   const SizedBox(height: RSizes.spaceBtwItems),
 
                   ProductAttributes(
-                    colors: _colorNames.map((color) => RHelperFunctions.getColor(color)).toList(),
+                    colors: _colorNames.map((color) => RHelperFunctions.getColor(color)!).toList(),
                     sizes: _sizes,
                     selectedColorIndex: _selectedColorIndex,
                     selectedSizeIndex: _selectedSizeIndex,

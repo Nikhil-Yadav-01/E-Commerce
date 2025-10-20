@@ -1,18 +1,19 @@
+import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
 
 class OrSign extends StatelessWidget {
   const OrSign({
     super.key,
-    required this.isDark,
     required this.title,
   });
 
-  final bool isDark;
   final String title;
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = RHelperFunctions.isDarkMode(context);
+    
     return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

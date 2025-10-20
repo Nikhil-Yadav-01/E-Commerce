@@ -43,7 +43,7 @@ class SignUpScreen extends StatelessWidget {
               const SizedBox(height: RSizes.spaceBtwSections),
 
               // Form
-              SignUpForm(isDark: isDark),
+              SignUpForm(),
             ],
           ),
         ),

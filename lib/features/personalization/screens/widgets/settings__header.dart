@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../common/widgets/app_bar.dart';
-import '../../../../common/widgets/primary_container.dart';
-import '../../../../common/widgets/rounded_image.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../common/widgets/misc/primary_container.dart';
+import '../../../../common/widgets/images/rounded_image.dart';
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/images.dart';
 import '../../../../utils/constants/sizes.dart';

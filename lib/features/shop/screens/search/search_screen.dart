@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:e_commerce/common/widgets/app_bar.dart';
+import 'package:e_commerce/common/widgets/app_bar/app_bar.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:e_commerce/features/shop/screens/filter/filter.dart';
 

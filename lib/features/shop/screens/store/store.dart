@@ -1,11 +1,11 @@
-import 'package:e_commerce/common/widgets/cart_menu_icon.dart';
+import 'package:e_commerce/common/widgets/icons/cart_menu_icon.dart';
 import 'package:e_commerce/features/shop/screens/home/widgets/animated_section.dart';
 import 'package:e_commerce/utils/constants/colors.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../common/widgets/app_bar.dart';
-import '../../../../common/widgets/search_bar.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../common/widgets/search/search_bar.dart';
 import 'widgets/brand_showcase.dart';
 import 'widgets/tab_content.dart';
 
@@ -122,7 +122,45 @@ class _StoreScreenState extends State<StoreScreen>
                     bottom: PreferredSize(
                       preferredSize: const Size.fromHeight(48),
                       child: TabBarContainer(
-                        tabBar: _getTabBar(isSmallScreen, isDark, categories),
+                        tabBar: TabBar(
+                          isScrollable: true,
+                          padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 8 : 12),
+                          indicatorColor: isDark
+                              ? const Color(0xFF4A90E2)
+                              : const Color(0xFF6C63FF),
+                          indicatorWeight: 3,
+                          labelColor: isDark ? const Color(0xFF4A90E2) : const Color(0xFF6C63FF),
+                          unselectedLabelColor: isDark ? Colors.white70 : Colors.black54,
+                          labelStyle: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: isSmallScreen ? 12 : 14,
+                          ),
+                          unselectedLabelStyle: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: isSmallScreen ? 12 : 14,
+                          ),
+                          tabs: categories.map((category) {
+                            return Tab(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: isSmallScreen ? 8 : 12,
+                                  vertical: isSmallScreen ? 6 : 8,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      category['icon'] as IconData,
+                                      size: isSmallScreen ? 16 : 18,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(category['name'] as String),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
                       ),
                     ),
                   ),
@@ -141,52 +179,6 @@ class _StoreScreenState extends State<StoreScreen>
           ),
         ),
       ),
-    );
-  }
-
-  TabBar _getTabBar(
-    bool isSmallScreen,
-    bool isDark,
-    List<Map<String, Object>> categories,
-  ) {
-    return TabBar(
-      isScrollable: true,
-      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 8 : 12),
-      indicatorColor: isDark
-          ? const Color(0xFF4A90E2)
-          : const Color(0xFF6C63FF),
-      indicatorWeight: 3,
-      labelColor: isDark ? const Color(0xFF4A90E2) : const Color(0xFF6C63FF),
-      unselectedLabelColor: isDark ? Colors.white70 : Colors.black54,
-      labelStyle: TextStyle(
-        fontWeight: FontWeight.w600,
-        fontSize: isSmallScreen ? 12 : 14,
-      ),
-      unselectedLabelStyle: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontSize: isSmallScreen ? 12 : 14,
-      ),
-      tabs: categories.map((category) {
-        return Tab(
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: isSmallScreen ? 8 : 12,
-              vertical: isSmallScreen ? 6 : 8,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  category['icon'] as IconData,
-                  size: isSmallScreen ? 16 : 18,
-                ),
-                const SizedBox(width: 6),
-                Text(category['name'] as String),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }
@@ -278,6 +270,7 @@ class SS extends StatelessWidget {
                   ),
                 ),
                 pinned: true, // This is crucial to make the TabBar stick.
+                
               ),
             ];
           },
@@ -293,52 +286,6 @@ class SS extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  TabBar _getTabBar(
-    bool isSmallScreen,
-    bool isDark,
-    List<Map<String, Object>> categories,
-  ) {
-    return TabBar(
-      isScrollable: true,
-      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 8 : 12),
-      indicatorColor: isDark
-          ? const Color(0xFF4A90E2)
-          : const Color(0xFF6C63FF),
-      indicatorWeight: 3,
-      labelColor: isDark ? const Color(0xFF4A90E2) : const Color(0xFF6C63FF),
-      unselectedLabelColor: isDark ? Colors.white70 : Colors.black54,
-      labelStyle: TextStyle(
-        fontWeight: FontWeight.w600,
-        fontSize: isSmallScreen ? 12 : 14,
-      ),
-      unselectedLabelStyle: TextStyle(
-        fontWeight: FontWeight.w500,
-        fontSize: isSmallScreen ? 12 : 14,
-      ),
-      tabs: categories.map((category) {
-        return Tab(
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: isSmallScreen ? 8 : 12,
-              vertical: isSmallScreen ? 6 : 8,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  category['icon'] as IconData,
-                  size: isSmallScreen ? 16 : 18,
-                ),
-                const SizedBox(width: 6),
-                Text(category['name'] as String),
-              ],
-            ),
-          ),
-        );
-      }).toList(),
     );
   }
 }

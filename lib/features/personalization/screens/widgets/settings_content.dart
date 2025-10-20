@@ -1,10 +1,9 @@
-import 'package:e_commerce/features/personalization/screens/settings/options/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../common/widgets/action_card.dart';
+import '../../../../common/widgets/cards/action_card.dart';
 import '../../../../utils/constants/sizes.dart';
-import '../settings/options/account_privacy.dart';
+import '../settings/options/app_privacy_settings.dart';
 import '../settings/options/bank_account.dart';
 import '../settings/options/my_account.dart';
 import '../settings/options/my_coupons.dart';
@@ -47,12 +46,6 @@ class SettingsContent extends StatelessWidget {
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MyCouponsScreen())),
           ),
           RActionCard(
-            icon: Iconsax.activity,
-            title: 'App Settings',
-            subtitle: 'Manage how the app functions',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AppSettingsScreen())),
-          ),
-          RActionCard(
             icon: Iconsax.notification,
             title: 'Notifications',
             subtitle: 'Set any kind of notification message',
@@ -60,9 +53,9 @@ class SettingsContent extends StatelessWidget {
           ),
           RActionCard(
             icon: Iconsax.security_card,
-            title: 'Account Privacy',
-            subtitle: 'Manage data usage and connected accounts',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountPrivacyScreen())),
+            title: 'App & Privacy Settings',
+            subtitle: 'Manage app settings and privacy',
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AppPrivacySettingsScreen())),
           ),
         ],
       ),

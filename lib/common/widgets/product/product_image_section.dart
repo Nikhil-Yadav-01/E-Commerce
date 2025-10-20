@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../product_card_components/wishlist_button.dart';
-import '../product_card_components/sale_tag.dart';
-import '../product_card_components/thumbnail_image.dart';
+import '../misc/wishlist_button.dart';
+import '../misc/sale_tag.dart';
+import '../misc/thumbnail_image.dart';
 
 class ProductImageSection extends StatelessWidget {
   const ProductImageSection({

@@ -4,22 +4,45 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../common/widgets/text_field.dart';
+import '../../../../common/widgets/texts/text_field.dart';
+import '../../../../common/widgets/buttons/form_button.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/constants/texts.dart';
+import '../../../../utils/validators/validation.dart';
 import '../sign_up/sign_up.dart';
 
-class SignInForm extends StatelessWidget {
+class SignInForm extends StatefulWidget {
   const SignInForm({
     super.key,
-    required this.isDark,
   });
 
-  final bool isDark;
+  @override
+  State<SignInForm> createState() => _SignInFormState();
+}
+
+class _SignInFormState extends State<SignInForm> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _rememberMe = false;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _signIn() {
+    if (_formKey.currentState!.validate()) {
+      Get.to(() => NavigationMenu());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Form(
+      key: _formKey,
       child: Padding(
         padding: const EdgeInsets.symmetric(
           vertical: RSizes.spaceBtwSections,
@@ -27,18 +50,20 @@ class SignInForm extends StatelessWidget {
         child: Column(
           children: [
             RTextField(
+              controller: _emailController,
+              validator: (value) => RValidator.validateEmail(value),
               hintText: 'user@example.com',
               prefixIcon: Icons.email_outlined,
-              isDark: isDark,
-              isPassword: false,
+              keyboardType: TextInputType.emailAddress,
             ),
 
             const SizedBox(height: RSizes.spaceBtwItems / 2),
 
             RTextField(
+              controller: _passwordController,
+              validator: (value) => RValidator.validateRequired(value, 'Password'),
               hintText: "******",
               prefixIcon: Iconsax.password_check,
-              isDark: isDark,
               isPassword: true,
             ),
             const SizedBox(height: RSizes.spaceBtwItems),
@@ -49,7 +74,10 @@ class SignInForm extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Checkbox(value: true, onChanged: (value) {}),
+                    Checkbox(
+                      value: _rememberMe,
+                      onChanged: (value) => setState(() => _rememberMe = value ?? false),
+                    ),
                     const Text(RTexts.tRememberMe),
                   ],
                 ),
@@ -63,52 +91,17 @@ class SignInForm extends StatelessWidget {
             const SizedBox(height: RSizes.spaceBtwItems),
 
             // Sign In Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => Get.to(() => NavigationMenu()),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  "Sign In",
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: isDark ? Colors.white : Colors.black,
-                  ),
-                ),
-              ),
+            RFormButton(
+              text: "Sign In",
+              onPressed: _signIn,
             ),
             const SizedBox(height: RSizes.spaceBtwItems),
 
             // Create Account Button
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton(
-                onPressed: () => Get.to(() => const SignUpScreen()),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  side: BorderSide(
-                    color: isDark
-                        ? Colors.grey[700]!
-                        : Colors.grey[300]!,
-                  ),
-                ),
-                child: Text(
-                  "Create Account",
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: isDark ? Colors.white : Colors.black,
-                  ),
-                ),
-              ),
+            RFormButton(
+              text: "Create Account",
+              onPressed: () => Get.to(() => const SignUpScreen()),
+              isOutlined: true,
             ),
           ],
         ),

@@ -1,4 +1,4 @@
-import 'package:e_commerce/features/authentication/screens/onboarding/onboarding.dart';
+import 'package:e_commerce/bindings/general_bindings.dart';
 import 'package:e_commerce/utils/constants/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -15,6 +15,7 @@ class App extends StatelessWidget {
       themeMode: ThemeMode.system,
       theme: RAppTheme.lightTheme,
       darkTheme: RAppTheme.darkTheme,
+      initialBinding: GeneralBindings(),
       // Show Loader meanwhile Authentication Repository is deciding to show relevant screen
       home: const Scaffold(
         backgroundColor: RColors.primaryLight,

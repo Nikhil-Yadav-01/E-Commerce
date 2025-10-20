@@ -1,7 +1,6 @@
-import 'package:e_commerce/common/widgets/app_bar.dart';
-import 'package:e_commerce/common/widgets/product_card_vertical.dart';
-import 'package:e_commerce/common/widgets/search_bar.dart';
-import 'package:e_commerce/features/shop/screens/filter/filter.dart';
+import 'package:e_commerce/common/widgets/app_bar/app_bar.dart';
+import 'package:e_commerce/common/widgets/cards/product_card_vertical.dart';
+import 'package:e_commerce/common/widgets/search/search_bar.dart';
 import 'package:e_commerce/features/shop/screens/product_details/product_detail.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +18,6 @@ class _PopularProductsScreenState extends State<PopularProductsScreen>
     with TickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
-  Map<String, dynamic>? _appliedFilters;
 
   @override
   void initState() {
@@ -38,16 +36,6 @@ class _PopularProductsScreenState extends State<PopularProductsScreen>
   void dispose() {
     _animationController.dispose();
     super.dispose();
-  }
-
-  void _openFilter() async {
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const FilterScreen()),
-    );
-    if (result != null) {
-      setState(() => _appliedFilters = result);
-    }
   }
 
   @override

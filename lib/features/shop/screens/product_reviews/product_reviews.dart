@@ -3,7 +3,7 @@ import 'package:e_commerce/features/shop/screens/product_reviews/widgets/rating_
 import 'package:e_commerce/features/shop/screens/product_reviews/widgets/user_review_card.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../common/widgets/app_bar.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
 import '../../../../utils/constants/sizes.dart';
 
 class ProductReviews extends StatelessWidget {

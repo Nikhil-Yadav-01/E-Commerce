@@ -1,9 +1,11 @@
+// ignore_for_file: unnecessary_underscores
+
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../../common/widgets/app_bar.dart';
-import '../../../../../common/widgets/curved_edges_widget.dart';
-import '../../../../../common/widgets/rounded_image.dart';
+import '../../../../../common/widgets/app_bar/app_bar.dart';
+import '../../../../../common/widgets/custom_shapes/curved_edges_widget.dart';
+import '../../../../../common/widgets/images/rounded_image.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/helpers/helper_functions.dart';

@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/cart_menu_icon.dart';
+import 'package:e_commerce/common/widgets/icons/cart_menu_icon.dart';
 import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 

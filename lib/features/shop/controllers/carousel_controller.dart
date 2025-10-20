@@ -5,7 +5,7 @@ class HomeCarouselController extends GetxController {
 
   RxInt currentIndex = 0.obs;
 
-  void updatePage(index) {
+  void updatePage(int index) {
     currentIndex.value = index;
   }
 }
