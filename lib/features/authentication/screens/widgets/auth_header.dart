@@ -1,3 +1,4 @@
+import 'package:e_commerce/utils/helpers/helper_functions.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/constants/images.dart';
@@ -5,14 +6,15 @@ import '../../../../utils/constants/sizes.dart';
 
 class AuthHeader extends StatelessWidget {
   const AuthHeader({
-    super.key, required this.isDark, required this.title, required this.subTitle,
+    super.key,required this.title, required this.subTitle,
   });
 
-  final bool isDark;
   final String title, subTitle;
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = RHelperFunctions.isDarkMode(context);
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
